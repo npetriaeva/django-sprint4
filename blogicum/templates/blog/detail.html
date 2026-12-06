@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+  <article>
+    <h1>{{ post.title }}</h1>
+    <p>
+      <small>
+        {{ post.pub_date|date:"d E Y, H:i" }} |
+        {% if post.location %}{{ post.location }} |{% endif %}
+        <a href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category }}</a>
+      </small>
+    </p>
+    <p>От автора <a href="{% url 'blog:profile' post.author.username %}">@{{ post.author.username }}</a></p>
+
+    {% if post.image %}
+      <img src="{{ post.image.url }}" class="img-fluid mb-3" alt="{{ post.title }}">
+    {% endif %}
+
+    <p>{{ post.text|linebreaksbr }}</p>
+
+    {% if user == post.author %}
+      <div class="btn-group mt-3" role="group">
+        <a href="{% url 'blog:edit_post' post.id %}" class="btn btn-sm btn-primary">Редактировать</a>
+        <a href="{% url 'blog:delete_post' post.id %}" class="btn btn-sm btn-danger">Удалить</a>
+      </div>
+    {% endif %}
+  </article>
+
+  <hr class="my-4">
+
+  <h3>Комментарии: {{ comments.count }}</h3>
+
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'blog:add_comment' post.id %}" class="mb-4">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="{{ form.text.id_for_label }}">Ваш комментарий</label>
+        {{ form.text }}
+        {% if form.text.errors %}
+          <div class="alert alert-danger">{{ form.text.errors }}</div>
+        {% endif %}
+      </div>
+      <button type="submit" class="btn btn-primary mt-2">Добавить комментарий</button>
+    </form>
+  {% else %}
+    <p><a href="{% url 'login' %}">Войдите</a>, чтобы оставить комментарий.</p>
+  {% endif %}
+
+  {% for comment in comments %}
+    <div class="card mb-2">
+      <div class="card-body">
+        <p class="card-text">
+          <strong>{{ comment.author.username }}</strong>
+          <small class="text-muted ms-2">{{ comment.created_at|date:"d E Y H:i" }}</small>
+        </p>
+        <p>{{ comment.text|linebreaksbr }}</p>
+        {% if user == comment.author %}
+          <div class="btn-group" role="group">
+            <a href="{% url 'blog:edit_comment' post.id comment.id %}" class="btn btn-sm btn-outline-primary">Редактировать</a>
+            <a href="{% url 'blog:delete_comment' post.id comment.id %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <p>Пока нет ни одного комментария.</p>
+  {% endfor %}
+{% endblock %}

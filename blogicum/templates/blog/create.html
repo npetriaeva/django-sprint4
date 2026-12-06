@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{% if post %}Редактирование публикации{% else %}Новая публикация{% endif %}{% endblock %}
+{% block content %}
+  <div class="col d-flex justify-content-center">
+    <div class="card" style="width: 40rem;">
+      <div class="card-header">
+        {% if post %}Редактирование публикации{% else %}Новая публикация{% endif %}
+      </div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="form-group my-2">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.help_text %}
+                <small class="text-muted">{{ field.help_text }}</small>
+              {% endif %}
+              {% if field.errors %}
+                <div class="alert alert-danger">{{ field.errors }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-primary">Опубликовать</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

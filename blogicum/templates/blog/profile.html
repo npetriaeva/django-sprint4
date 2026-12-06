@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Профиль пользователя {{ profile_user.username }}{% endblock %}
+{% block content %}
+  <h1>Страница пользователя {{ profile_user.username }}</h1>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <ul class="list-group list-group-horizontal">
+        <li class="list-group-item text-muted">Имя пользователя: {{ profile_user.username }}</li>
+        <li class="list-group-item text-muted">Имя: {{ profile_user.first_name }}</li>
+        <li class="list-group-item text-muted">Фамилия: {{ profile_user.last_name }}</li>
+        <li class="list-group-item text-muted">Email: {{ profile_user.email }}</li>
+      </ul>
+    </div>
+  </div>
+
+  {% if user == profile_user %}
+    <a href="{% url 'users:edit_profile' %}" class="btn btn-sm text-muted">Редактировать профиль</a>
+    <a href="{% url 'password_change' %}" class="btn btn-sm text-muted">Изменить пароль</a>
+  {% endif %}
+
+  <h2 class="mt-4">Публикации пользователя</h2>
+  {% for post in page_obj %}
+    <article class="card mb-3">
+      <div class="card-body">
+        <h3>{{ post.title }}</h3>
+        <p>
+          <small>
+            {{ post.pub_date|date:"d E Y, H:i" }} | 
+            {% if post.location %}{{ post.location }}{% endif %}
+          </small>
+        </p>
+        <p>От автора @{{ post.author.username }} в категории {{ post.category }}</p>
+        
+        {% if post.image %}
+          <img src="{{ post.image.url }}" class="img-fluid mb-2" alt="{{ post.title }}">
+        {% endif %}
+        
+        <p>{{ post.text|truncatewords:20 }}</p>
+        <a href="{% url 'blog:post_detail' post.id %}">Читать полный текст</a>
+        <span class="text-muted ms-2">Комментариев: {{ post.comments.count }}</span>
+      </div>
+    </article>
+  {% empty %}
+    <p>У этого пользователя пока нет публикаций.</p>
+  {% endfor %}
+
+  {% include "includes/paginator.html" %}
+{% endblock %}

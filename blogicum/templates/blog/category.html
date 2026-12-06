@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Публикации в категории «{{ category.title }}»{% endblock %}
+{% block content %}
+  <h1>Публикации в категории «{{ category.title }}»</h1>
+  <p>{{ category.description }}</p>
+  
+  {% for post in page_obj %}
+    <article class="mb-4">
+      <h3>{{ post.title }}</h3>
+      <p>
+        <small>
+          {{ post.pub_date|date:"d E Y, H:i" }} | 
+          {% if post.location %}{{ post.location }}{% endif %}
+        </small>
+      </p>
+      <p>От автора <a href="{% url 'blog:profile' post.author.username %}">@{{ post.author.username }}</a></p>
+      
+      {% if post.image %}
+        <img src="{{ post.image.url }}" class="img-fluid mb-2" alt="{{ post.title }}">
+      {% endif %}
+      
+      <p>{{ post.text|truncatewords:20 }}</p>
+      <a href="{% url 'blog:post_detail' post.id %}">Читать полный текст</a>
+      <span class="text-muted ms-2">Комментариев: {{ post.comments.count }}</span>
+    </article>
+  {% empty %}
+    <p>В этой категории пока нет публикаций.</p>
+  {% endfor %}
+
+  {% include "includes/paginator.html" %}
+{% endblock %}

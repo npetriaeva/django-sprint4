@@ -1,0 +1,83 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0 -- D:\Dev\django-sprint4\venv\Scripts\python.exe
+django: version: 5.1.1, settings: blogicum.settings (from ini)
+rootdir: D:\Dev\django-sprint4
+configfile: pytest.ini
+testpaths: tests/
+plugins: Faker-12.0.1, django-4.9.0
+collecting ... collected 26 items
+
+tests/test_content.py::TestContent::test_unpublished PASSED              [  3%]
+tests/test_content.py::TestContent::test_only_own_pubs_in_category PASSED [  7%]
+tests/test_content.py::TestContent::test_only_own_pubs_in_profile PASSED [ 11%]
+tests/test_content.py::TestContent::test_unpublished_category PASSED     [ 15%]
+tests/test_content.py::TestContent::test_future_posts PASSED             [ 19%]
+tests/test_content.py::TestContent::test_pagination PASSED               [ 23%]
+tests/test_content.py::TestContent::test_image_visible PASSED            [ 26%]
+tests/test_err_pages.py::test_custom_err_handlers FAILED                 [ 30%]
+tests/test_users.py::test_custom_err_handlers FAILED                     [ 34%]
+tests/test_users.py::test_profile FAILED                                 [ 38%]
+tests/test_comment.py::test_comment_created_at PASSED                    [ 42%]
+tests/test_comment.py::test_comment FAILED                               [ 46%]
+tests/test_comment.py::test_404_on_comment_deleted_post PASSED           [ 50%]
+tests/test_post.py::test_post_created_at PASSED                          [ 53%]
+tests/test_post.py::test_post PASSED                                     [ 57%]
+tests/test_comment.py::TestCommentModelAttrs::test_model_attrs[`post` field] <- tests\conftest.py PASSED [ 61%]
+tests/test_comment.py::TestCommentModelAttrs::test_model_attrs[`author` field] <- tests\conftest.py PASSED [ 65%]
+tests/test_comment.py::TestCommentModelAttrs::test_model_attrs[`text` field] <- tests\conftest.py PASSED [ 69%]
+tests/test_comment.py::TestCommentModelAttrs::test_model_attrs[`created_at` field] <- tests\conftest.py PASSED [ 73%]
+tests/test_comment.py::test_link_order_in_comment_template PASSED        [ 76%]
+tests/test_emails.py::test_gitignore PASSED                              [ 80%]
+tests/test_emails.py::test_email_backend_settings PASSED                 [ 84%]
+tests/test_err_pages.py::test_csrf_failure_view PASSED                   [ 88%]
+tests/test_post.py::TestPostModelAttrs::test_model_attrs[`image` field] <- tests\conftest.py PASSED [ 92%]
+tests/test_post.py::TestPostModelAttrs::test_model_attrs[`pub_date` field] <- tests\conftest.py PASSED [ 96%]
+tests/test_static_pages.py::test_static_pages_as_cbv PASSED              [100%]
+
+================================== FAILURES ===================================
+__________________________ test_custom_err_handlers ___________________________
+tests\test_err_pages.py:55: in test_custom_err_handlers
+    fpath = settings.TEMPLATES_DIR / "pages" / fname
+venv\Lib\site-packages\django\conf\__init__.py:83: in __getattr__
+    val = getattr(_wrapped, name)
+venv\Lib\site-packages\django\conf\__init__.py:235: in __getattr__
+    return getattr(self.default_settings, name)
+E   AttributeError: 'Settings' object has no attribute 'TEMPLATES_DIR'. Did you mean: 'TEMPLATES'?
+
+During handling of the above exception, another exception occurred:
+tests\test_err_pages.py:57: in test_custom_err_handlers
+    raise AssertionError(
+E   AssertionError: Убедитесь, что переменная TEMPLATES_DIR в настройках проекта является строкой (str) или объектом, соответствующим path-like интерфейсу (например, экземпляром pathlib.Path). При операции конкатенации settings.TEMPLATES_DIR / "pages", возникла ошибка: 'Settings' object has no attribute 'TEMPLATES_DIR'
+__________________________ test_custom_err_handlers ___________________________
+tests\test_users.py:80: in test_custom_err_handlers
+    fpath: Path = Path(settings.TEMPLATES_DIR) / "registration" / template
+venv\Lib\site-packages\django\conf\__init__.py:83: in __getattr__
+    val = getattr(_wrapped, name)
+venv\Lib\site-packages\django\conf\__init__.py:235: in __getattr__
+    return getattr(self.default_settings, name)
+E   AttributeError: 'Settings' object has no attribute 'TEMPLATES_DIR'. Did you mean: 'TEMPLATES'?
+
+During handling of the above exception, another exception occurred:
+tests\test_users.py:82: in test_custom_err_handlers
+    raise AssertionError(
+E   AssertionError: Убедитесь, что переменная TEMPLATES_DIR в настройках проекта является строкой (str) или объектом, соответствующим path-like интерфейсу (например, экземпляром pathlib.Path). При операции Path(settings.TEMPLATES_DIR) / "registration", возникла ошибка: 'Settings' object has no attribute 'TEMPLATES_DIR'
+________________________________ test_profile _________________________________
+tests\form\user\edit_form_tester.py:103: in test_edit_item
+    return super().test_edit_item(updated_form, qs, item_adapter)
+tests\form\base_form_tester.py:430: in test_edit_item
+    raise AuthenticatedEditException()
+E   form.base_form_tester.AuthenticatedEditException
+
+During handling of the above exception, another exception occurred:
+tests\test_users.py:167: in test_profile
+    _test_edit(
+tests\test_edit.py:58: in _test_edit
+    return tester.test_edit_item(
+tests\form\user\edit_form_tester.py:115: in test_edit_item
+    raise AssertionError(
+E   AssertionError: Убедитесь, что пользователь может редактировать свой профиль.
+________________________________ test_comment _________________________________
+tests\test_comment.py:176: in test_comment
+    raise AssertionError(
+E   AssertionError: Убедитесь, что на главной странице под постами отображается количество комментариев. Число комментариев должно быть указано в круглых скобках.
+======================== 4 failed, 22 passed in 3.31s =========================

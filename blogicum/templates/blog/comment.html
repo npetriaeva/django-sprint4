@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{% if form %}Редактирование комментария{% else %}Удаление комментария{% endif %}{% endblock %}
+{% block content %}
+  <div class="col d-flex justify-content-center">
+    <div class="card" style="width: 40rem;">
+      <div class="card-header">
+        {% if form %}Редактирование комментария{% else %}Удаление комментария{% endif %}
+      </div>
+      <div class="card-body">
+        {% if form %}
+          <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+              <div class="form-group my-2">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                  <div class="alert alert-danger">{{ field.errors }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a href="{% url 'blog:post_detail' comment.post.id %}" class="btn btn-secondary">Отмена</a>
+          </form>
+        {% else %}
+          <p>Вы собираетесь удалить комментарий:</p>
+          <p><em>{{ comment.text }}</em></p>
+          <p><small>Автор: {{ comment.author.username }}</small></p>
+          <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Удалить</button>
+            <a href="{% url 'blog:post_detail' comment.post.id %}" class="btn btn-secondary">Отмена</a>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

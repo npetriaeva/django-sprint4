@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Лента записей{% endblock %}
+{% block content %}
+  <h1>Лента записей</h1>
+  {% for post in page_obj %}
+    <article class="mb-4">
+      <h3>{{ post.title }}</h3>
+      <p>
+        <small>
+          {{ post.pub_date|date:"d E Y, H:i" }} | 
+          {% if post.location %}{{ post.location }}{% endif %}
+        </small>
+      </p>
+      <p>От автора <a href="{% url 'blog:profile' post.author.username %}">@{{ post.author.username }}</a> в категории «<a href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category }}</a>»</p>
+      
+      {% if post.image %}
+        <img src="{{ post.image.url }}" class="img-fluid mb-2" alt="{{ post.title }}">
+      {% endif %}
+      
+      <p>{{ post.text|truncatewords:20 }}</p>
+      <a href="{% url 'blog:post_detail' post.id %}">Читать полный текст</a>
+      <span class="text-muted ms-2">Комментарии ({{ post.comments.count }})</span>
+    </article>
+  {% endfor %}
+
+  {% include "includes/paginator.html" %}
+{% endblock %}
